@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Claiming...</title></head>
+<body style="background:black; color:white; text-align:center; padding-top:100px;">
+  <h1>Processing...</h1>
+  <script>
+    async function claim() {
+      const uid = new URLSearchParams(location.search).get("uid");
+      if (!uid) return location.href = "/error.html";
+      const res = await fetch("https://YOUR-FLY-APP.fly.dev/claim", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid })
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.body.innerHTML = "<h1>✅ You earned 1 coin!</h1>";
+      } else {
+        location.href = "/error.html";
+      }
+    }
+    claim();
+  </script>
+</body>
+</html>￼Enter
