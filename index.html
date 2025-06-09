@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Claim Coin</title>
+  <style>
+    body { background: black; color: white; text-align: center; padding-top: 100px; }
+    input { padding: 10px; }
+    a { padding: 15px 30px; background: lime; color: black; border-radius: 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>🏱 Claim Your Reward</h1>
+  <p>Enter your Discord ID:</p>
+  <input type="text" id="discordID" placeholder="Enter Discord ID">
+  <br><br>
+  <a href="#" onclick="claim()">Claim</a>
+  <script>
+    function claim() {
+      const uid = document.getElementById("discordID").value;
+      if (!uid) return alert("Enter your Discord ID");
+      window.location.href = `/claim.html?uid=${uid}&t=${Date.now()}`;
+    }
+  </script>
+</body>
+</html>￼Enter
