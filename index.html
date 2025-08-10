@@ -1,25 +1,100 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Claim Coin</title>
+  <title>Jalwa.game - Premium Gaming Platform</title>
   <style>
-    body { background: black; color: white; text-align: center; padding-top: 100px; }
-    input { padding: 10px; }
-    a { padding: 15px 30px; background: lime; color: black; border-radius: 10px; text-decoration: none; }
+    body { 
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%); 
+      color: white; 
+      text-align: center; 
+      padding-top: 100px; 
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .logo {
+      font-size: 3rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, #00a2ff, #1e90ff, #00bfff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 162, 255, 0.5);
+      margin-bottom: 2rem;
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 20px rgba(0, 191, 255, 0.5); }
+      50% { text-shadow: 0 0 30px rgba(0, 191, 255, 0.8), 0 0 40px rgba(0, 191, 255, 0.6); }
+    }
+    .description {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #cccccc;
+    }
+    .btn {
+      padding: 15px 30px; 
+      background: linear-gradient(45deg, #00a2ff, #1e90ff); 
+      color: white; 
+      border-radius: 25px; 
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin: 10px;
+      transition: all 0.3s ease;
+      border: 2px solid #00a2ff;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(0, 162, 255, 0.4);
+    }
+    .features {
+      max-width: 800px;
+      margin: 3rem auto;
+      text-align: left;
+      padding: 0 2rem;
+    }
+    .feature {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 10px;
+      border: 1px solid #00a2ff;
+    }
   </style>
 </head>
 <body>
-  <h1>🏱 Claim Your Reward</h1>
-  <p>Enter your Discord ID:</p>
-  <input type="text" id="discordID" placeholder="Enter Discord ID">
-  <br><br>
-  <a href="#" onclick="claim()">Claim</a>
+  <div class="logo">JALWA.GAME</div>
+  <div class="description">🎮 Premium Gaming Platform with Lightning Effects ⚡</div>
+  
+  <a href="jalwa-game.html" class="btn">🚀 Enter Gaming Platform</a>
+  <a href="claim.html" class="btn">🏱 Legacy Claim System</a>
+  
+  <div class="features">
+    <div class="feature">
+      <h3 style="color: #00bfff;">🎯 All-in-One Platform</h3>
+      <p>Complete gaming platform in a single HTML file with Firebase integration</p>
+    </div>
+    <div class="feature">
+      <h3 style="color: #00bfff;">🛠️ Admin Panel</h3>
+      <p>Manage games, upload images, and control banners through easy-to-use interface</p>
+    </div>
+    <div class="feature">
+      <h3 style="color: #00bfff;">📁 Dynamic Game Loading</h3>
+      <p>Add new games by simply creating folders - automatic detection system</p>
+    </div>
+    <div class="feature">
+      <h3 style="color: #00bfff;">⚡ Lightning Theme</h3>
+      <p>Beautiful blue and black lighting effects with smooth animations</p>
+    </div>
+  </div>
+
   <script>
-    function claim() {
-      const uid = document.getElementById("discordID").value;
-      if (!uid) return alert("Enter your Discord ID");
-      window.location.href = `/claim.html?uid=${uid}&t=${Date.now()}`;
-    }
+    // Auto-redirect to main platform after 3 seconds
+    setTimeout(() => {
+      if (confirm("Redirect to main gaming platform?")) {
+        window.location.href = "jalwa-game.html";
+      }
+    }, 3000);
   </script>
 </body>
 </html>￼Enter

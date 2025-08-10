@@ -1,0 +1,21 @@
+{
+  "name": "JDB Gaming",
+  "provider": "JDB",
+  "description": "Premium slot games with amazing graphics",
+  "icon": "jdb-icon.png",
+  "banner": "jdb-banner.png",
+  "games": [
+    {
+      "id": "fortune-gems",
+      "name": "Fortune Gems",
+      "image": "fortune-gems.png",
+      "url": "https://game-url.com/fortune-gems"
+    },
+    {
+      "id": "dragon-treasure",
+      "name": "Dragon Treasure",
+      "image": "dragon-treasure.png",
+      "url": "https://game-url.com/dragon-treasure"
+    }
+  ]
+}

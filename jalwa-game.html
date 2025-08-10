@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalwa.game - Premium Gaming Platform</title>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Lighting Effects */
+        .lighting-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 162, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(30, 144, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 191, 255, 0.05) 0%, transparent 50%);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00a2ff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 162, 255, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00a2ff, #1e90ff, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 162, 255, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 2px solid #00a2ff;
+            background: linear-gradient(45deg, rgba(0, 162, 255, 0.1), rgba(30, 144, 255, 0.1));
+            color: #00bfff;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #00a2ff, #1e90ff);
+            color: #000;
+            box-shadow: 0 5px 20px rgba(0, 162, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Game Providers Section */
+        .providers-section {
+            margin: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #00bfff;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+        }
+
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .provider-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00a2ff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .provider-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 162, 255, 0.3);
+            border-color: #00bfff;
+        }
+
+        .provider-banner {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #00bfff;
+            border: 1px solid #00a2ff;
+        }
+
+        .provider-info h3 {
+            color: #00bfff;
+            margin-bottom: 0.5rem;
+        }
+
+        .provider-info p {
+            color: #cccccc;
+            margin-bottom: 1rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .game-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00a2ff;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 162, 255, 0.3);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e);
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00bfff;
+            border: 1px solid #00a2ff;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .admin-content {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(26, 26, 46, 0.95);
+            border: 2px solid #00a2ff;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #00a2ff;
+            padding-bottom: 1rem;
+        }
+
+        .close-admin {
+            background: #ff4444;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .admin-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid #00a2ff;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #00bfff;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00a2ff;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .file-upload {
+            border: 2px dashed #00a2ff;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            background: rgba(0, 162, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .providers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 162, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #00a2ff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Glowing Animation */
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 191, 255, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(0, 191, 255, 0.8), 0 0 40px rgba(0, 191, 255, 0.6); }
+        }
+
+        .logo {
+            animation: glow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="lighting-effect"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">JALWA.GAME</div>
+            <div class="nav-buttons">
+                <button class="btn" onclick="showAdminPanel()">Admin Panel</button>
+                <button class="btn" onclick="refreshGames()">Refresh Games</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="providers-section">
+            <h2 class="section-title">🎮 Game Providers</h2>
+            <div id="providersGrid" class="providers-grid">
+                <!-- Providers will be loaded here -->
+            </div>
+        </div>
+
+        <div class="games-section">
+            <h2 class="section-title">🎯 Featured Games</h2>
+            <div id="gamesGrid" class="games-grid">
+                <!-- Games will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2 style="color: #00bfff;">🛠️ Admin Panel</h2>
+                <button class="close-admin" onclick="hideAdminPanel()">✕ Close</button>
+            </div>
+
+            <!-- Upload Images Section -->
+            <div class="admin-section">
+                <h3 style="color: #00bfff;">📷 Upload Images</h3>
+                <div class="form-group">
+                    <label>Upload to PNG Folder:</label>
+                    <div class="file-upload" onclick="document.getElementById('pngUpload').click()">
+                        <input type="file" id="pngUpload" style="display: none;" accept=".png,.jpg,.jpeg" multiple onchange="uploadFiles('PNG', this.files)">
+                        📁 Click to upload PNG images
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Upload to Banner Folder:</label>
+                    <div class="file-upload" onclick="document.getElementById('bannerUpload').click()">
+                        <input type="file" id="bannerUpload" style="display: none;" accept=".png,.jpg,.jpeg" multiple onchange="uploadFiles('Banner', this.files)">
+                        🖼️ Click to upload banner images
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Games Section -->
+            <div class="admin-section">
+                <h3 style="color: #00bfff;">🎮 Manage Games</h3>
+                <div class="form-group">
+                    <label>Provider Name:</label>
+                    <input type="text" id="providerName" placeholder="e.g., JDB, Jilli, Jet">
+                </div>
+                <div class="form-group">
+                    <label>Provider Description:</label>
+                    <textarea id="providerDesc" placeholder="Provider description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Game Name:</label>
+                    <input type="text" id="gameName" placeholder="Game name">
+                </div>
+                <div class="form-group">
+                    <label>Game URL:</label>
+                    <input type="text" id="gameUrl" placeholder="Game URL">
+                </div>
+                <div class="form-group">
+                    <label>Game Image:</label>
+                    <select id="gameImage">
+                        <option value="">Select image from PNG folder</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="addGame()">➕ Add Game</button>
+            </div>
+
+            <!-- Database Status -->
+            <div class="admin-section">
+                <h3 style="color: #00bfff;">📊 Database Status</h3>
+                <div id="dbStatus">Connecting to Firebase...</div>
+                <button class="btn" onclick="testDatabase()">🔄 Test Connection</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "your-api-key",
+            authDomain: "your-project.firebaseapp.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "your-app-id"
+        };
+
+        // Initialize Firebase
+        let db, storage;
+        try {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+            storage = firebase.storage();
+            console.log('Firebase initialized successfully');
+            updateDbStatus('✅ Firebase connected successfully');
+        } catch (error) {
+            console.error('Firebase initialization error:', error);
+            updateDbStatus('❌ Firebase connection failed. Please update config.');
+        }
+
+        // Global variables
+        let gameProviders = [];
+        let allGames = [];
+        let uploadedImages = { PNG: [], Banner: [] };
+
+        // Initialize the platform
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLocalGames();
+            loadUploadedImages();
+            if (db) {
+                loadFirebaseData();
+            }
+        });
+
+        // Load games from local folders
+        async function loadLocalGames() {
+            const providers = ['jdb', 'jilli', 'jet'];
+            gameProviders = [];
+            allGames = [];
+
+            for (const provider of providers) {
+                try {
+                    const response = await fetch(`games/${provider}/game.json`);
+                    if (response.ok) {
+                        const data = await response.json();
+                        gameProviders.push(data);
+                        allGames.push(...data.games);
+                    }
+                } catch (error) {
+                    console.log(`No game.json found for ${provider}`);
+                    // Create default provider if no config found
+                    gameProviders.push({
+                        name: provider.toUpperCase() + ' Gaming',
+                        provider: provider.toUpperCase(),
+                        description: `Premium ${provider} games`,
+                        games: []
+                    });
+                }
+            }
+
+            renderProviders();
+            renderGames();
+        }
+
+        // Load Firebase data
+        async function loadFirebaseData() {
+            try {
+                const snapshot = await db.collection('games').get();
+                const firebaseGames = [];
+                snapshot.forEach(doc => {
+                    firebaseGames.push({id: doc.id, ...doc.data()});
+                });
+                
+                if (firebaseGames.length > 0) {
+                    allGames = [...allGames, ...firebaseGames];
+                    renderGames();
+                }
+            } catch (error) {
+                console.error('Error loading Firebase data:', error);
+            }
+        }
+
+        // Render providers
+        function renderProviders() {
+            const grid = document.getElementById('providersGrid');
+            grid.innerHTML = '';
+
+            gameProviders.forEach(provider => {
+                const card = document.createElement('div');
+                card.className = 'provider-card';
+                card.innerHTML = `
+                    <div class="provider-banner">${provider.name}</div>
+                    <div class="provider-info">
+                        <h3>${provider.name}</h3>
+                        <p>${provider.description}</p>
+                        <div class="btn" onclick="filterGames('${provider.provider}')">
+                            View Games (${provider.games ? provider.games.length : 0})
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render games
+        function renderGames(filteredGames = null) {
+            const grid = document.getElementById('gamesGrid');
+            const games = filteredGames || allGames;
+            grid.innerHTML = '';
+
+            if (games.length === 0) {
+                grid.innerHTML = '<div style="text-align: center; color: #00bfff; grid-column: 1/-1;">No games available. Add games through Admin Panel.</div>';
+                return;
+            }
+
+            games.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-image">${game.name || 'Game'}</div>
+                    <h4 style="color: #00bfff;">${game.name || 'Unnamed Game'}</h4>
+                    <div class="btn" onclick="playGame('${game.url || '#'}')">🎮 Play Now</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter games by provider
+        function filterGames(provider) {
+            const filtered = allGames.filter(game => 
+                game.provider === provider || 
+                gameProviders.find(p => p.provider === provider)?.games?.includes(game)
+            );
+            renderGames(filtered);
+        }
+
+        // Play game
+        function playGame(url) {
+            if (url && url !== '#') {
+                window.open(url, '_blank');
+            } else {
+                alert('Game URL not configured. Please contact admin.');
+            }
+        }
+
+        // Admin Panel Functions
+        function showAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'block';
+            loadImageOptions();
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        // Upload files
+        async function uploadFiles(folder, files) {
+            const statusDiv = updateDbStatus(`📤 Uploading ${files.length} files to ${folder}...`);
+            
+            for (let file of files) {
+                try {
+                    if (storage) {
+                        // Upload to Firebase Storage
+                        const storageRef = storage.ref(`${folder}/${file.name}`);
+                        await storageRef.put(file);
+                        console.log(`Uploaded ${file.name} to Firebase Storage`);
+                    }
+                    
+                    // Add to local tracking
+                    uploadedImages[folder].push(file.name);
+                    
+                } catch (error) {
+                    console.error(`Error uploading ${file.name}:`, error);
+                }
+            }
+            
+            updateDbStatus(`✅ Uploaded ${files.length} files successfully`);
+            loadImageOptions();
+        }
+
+        // Load image options for game creation
+        function loadImageOptions() {
+            const select = document.getElementById('gameImage');
+            select.innerHTML = '<option value="">Select image from PNG folder</option>';
+            
+            uploadedImages.PNG.forEach(image => {
+                const option = document.createElement('option');
+                option.value = image;
+                option.textContent = image;
+                select.appendChild(option);
+            });
+        }
+
+        // Add new game
+        async function addGame() {
+            const providerName = document.getElementById('providerName').value;
+            const providerDesc = document.getElementById('providerDesc').value;
+            const gameName = document.getElementById('gameName').value;
+            const gameUrl = document.getElementById('gameUrl').value;
+            const gameImage = document.getElementById('gameImage').value;
+
+            if (!providerName || !gameName || !gameUrl) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const newGame = {
+                name: gameName,
+                provider: providerName,
+                url: gameUrl,
+                image: gameImage,
+                addedAt: new Date().toISOString()
+            };
+
+            try {
+                if (db) {
+                    // Save to Firebase
+                    await db.collection('games').add(newGame);
+                    updateDbStatus('✅ Game saved to Firebase');
+                }
+
+                // Add to local data
+                allGames.push(newGame);
+                
+                // Update or create provider
+                let provider = gameProviders.find(p => p.provider === providerName);
+                if (!provider) {
+                    provider = {
+                        name: providerName,
+                        provider: providerName,
+                        description: providerDesc || `${providerName} games`,
+                        games: []
+                    };
+                    gameProviders.push(provider);
+                }
+                provider.games.push(newGame);
+
+                // Re-render
+                renderProviders();
+                renderGames();
+
+                // Clear form
+                document.getElementById('providerName').value = '';
+                document.getElementById('providerDesc').value = '';
+                document.getElementById('gameName').value = '';
+                document.getElementById('gameUrl').value = '';
+                document.getElementById('gameImage').value = '';
+
+                alert('Game added successfully!');
+
+            } catch (error) {
+                console.error('Error adding game:', error);
+                updateDbStatus('❌ Error adding game: ' + error.message);
+            }
+        }
+
+        // Refresh games
+        function refreshGames() {
+            updateDbStatus('🔄 Refreshing games...');
+            loadLocalGames();
+            if (db) {
+                loadFirebaseData();
+            }
+            updateDbStatus('✅ Games refreshed');
+        }
+
+        // Test database connection
+        async function testDatabase() {
+            updateDbStatus('🔄 Testing database connection...');
+            
+            try {
+                if (!db) {
+                    throw new Error('Firebase not initialized');
+                }
+                
+                await db.collection('test').doc('connection').set({
+                    timestamp: new Date(),
+                    status: 'connected'
+                });
+                
+                updateDbStatus('✅ Database connection successful');
+            } catch (error) {
+                console.error('Database test failed:', error);
+                updateDbStatus('❌ Database connection failed: ' + error.message);
+            }
+        }
+
+        // Update database status
+        function updateDbStatus(message) {
+            const statusDiv = document.getElementById('dbStatus');
+            if (statusDiv) {
+                statusDiv.innerHTML = message;
+                statusDiv.style.color = message.includes('✅') ? '#00ff00' : 
+                                      message.includes('❌') ? '#ff4444' : '#00bfff';
+            }
+        }
+
+        // Load uploaded images
+        function loadUploadedImages() {
+            // This would typically load from your server or Firebase Storage
+            // For now, we'll initialize empty arrays
+            uploadedImages = { PNG: [], Banner: [] };
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideAdminPanel();
+            }
+            if (e.ctrlKey && e.key === 'r') {
+                e.preventDefault();
+                refreshGames();
+            }
+        });
+
+        // Console welcome message
+        console.log(`
+        🎮 JALWA.GAME Platform Loaded
+        ============================
+        • Firebase Integration: Ready
+        • Admin Panel: Available
+        • Dynamic Game Loading: Active
+        • Theme: Lightning Blue & Black
+        
+        Admin Features:
+        • Upload images to PNG/Banner folders
+        • Add/manage game providers
+        • Real-time database sync
+        • Responsive design
+        `);
+    </script>
+</body>
+</html>

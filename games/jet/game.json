@@ -1,0 +1,21 @@
+{
+  "name": "Jet Gaming",
+  "provider": "Jet",
+  "description": "High-speed action games and slots",
+  "icon": "jet-icon.png",
+  "banner": "jet-banner.png",
+  "games": [
+    {
+      "id": "space-adventure",
+      "name": "Space Adventure",
+      "image": "space-adventure.png",
+      "url": "https://game-url.com/space-adventure"
+    },
+    {
+      "id": "mega-win",
+      "name": "Mega Win",
+      "image": "mega-win.png",
+      "url": "https://game-url.com/mega-win"
+    }
+  ]
+}
