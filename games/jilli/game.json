@@ -1,0 +1,21 @@
+{
+  "name": "Jilli Games",
+  "provider": "Jilli",
+  "description": "Exciting arcade and slot games",
+  "icon": "jilli-icon.png",
+  "banner": "jilli-banner.png",
+  "games": [
+    {
+      "id": "lucky-fishing",
+      "name": "Lucky Fishing",
+      "image": "lucky-fishing.png",
+      "url": "https://game-url.com/lucky-fishing"
+    },
+    {
+      "id": "royal-slots",
+      "name": "Royal Slots",
+      "image": "royal-slots.png",
+      "url": "https://game-url.com/royal-slots"
+    }
+  ]
+}
